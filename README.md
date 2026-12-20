@@ -4,6 +4,8 @@
 
 This repository is a case study only: documentation and a diagram, no company code or data.
 
+**[Watch the 3-minute product demo](docs/demo.md#watch-the-3-minute-product-demo)**: a product walkthrough that shows how users build dashboards with AI and interact with live dashboards.
+
 - [Architecture](docs/architecture.md)
 - [Architecture diagram (SVG)](docs/bumbi-architecture.svg)
 - [Demo guide](docs/demo.md)
