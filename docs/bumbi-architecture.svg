@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="820" viewBox="0 0 1240 820" font-family="Helvetica, Arial, sans-serif">
+  <title>BumBI architecture: governed dashboards served from live queries or versioned Parquet snapshots on DuckDB</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .group { font-size: 13px; font-weight: 700; fill: #334155; letter-spacing: 0.5px; }
+      .h { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .t { font-size: 11.5px; fill: #334155; }
+      .lbl { font-size: 11px; fill: #475569; }
+      .lblA { font-size: 11px; fill: #b45309; font-weight: 700; }
+      .tag { font-size: 10px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .boxA { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.2; }
+      .engine { fill: #ecfdf5; stroke: #059669; stroke-width: 1.6; }
+      .ext { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.2; }
+      .svc { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.4; }
+      .planned { fill: #fffbeb; stroke: #b45309; stroke-width: 1.4; stroke-dasharray: 7 5; }
+      .line { stroke: #475569; stroke-width: 1.4; fill: none; }
+      .fallback { stroke: #b45309; stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+
+  <rect width="1240" height="820" fill="#ffffff"/>
+  <text x="20" y="34" class="title">BumBI: governed dashboards on live queries or versioned Parquet snapshots</text>
+  <text x="20" y="56" class="subtitle">Generalized architecture as of December 2026. Solid = shipped in production. Dashed amber = planned deployment.</text>
+
+  <!-- Browser -->
+  <rect x="330" y="76" width="580" height="78" rx="10" class="ext"/>
+  <text x="350" y="100" class="h">Browser (single-page app)</text>
+  <text x="350" y="120" class="t">Company single sign-on at the load balancer. Dashboards, filters, AI Builder chat.</text>
+  <text x="350" y="138" class="t">Manual Apply batches filter changes; stale requests are withdrawn and cancelled.</text>
+
+  <!-- Authoring column -->
+  <text x="20" y="96" class="group">AUTHORING AND GOVERNANCE</text>
+  <rect x="20" y="106" width="285" height="80" rx="8" class="box"/>
+  <text x="34" y="128" class="h">AI Builder</text>
+  <text x="34" y="147" class="t">Natural language to charts and SQL,</text>
+  <text x="34" y="163" class="t">grounded in a semantic layer of KPI</text>
+  <text x="34" y="177" class="t">definitions and validated queries</text>
+
+  <rect x="20" y="194" width="285" height="58" rx="8" class="box"/>
+  <text x="34" y="216" class="h">Analysts + AI coding assistant</text>
+  <text x="34" y="236" class="t">Spec-driven workflow with approval stops</text>
+
+  <rect x="20" y="276" width="285" height="80" rx="8" class="boxA"/>
+  <text x="34" y="298" class="h">Dashboard packages in Git</text>
+  <text x="34" y="317" class="t">Manifest, layout spec, one read-only SQL</text>
+  <text x="34" y="333" class="t">file per query; datasets declare mode,</text>
+  <text x="34" y="347" class="t">storage and a required fallback</text>
+
+  <rect x="20" y="372" width="285" height="58" rx="8" class="box"/>
+  <text x="34" y="394" class="h">Validation + AI pull-request review</text>
+  <text x="34" y="414" class="t">Schema checks, measured query cost, LLM review</text>
+
+  <rect x="20" y="452" width="285" height="58" rx="8" class="box"/>
+  <text x="34" y="474" class="h">Catalog sync (every 2 minutes)</text>
+  <text x="34" y="494" class="t">Registers new versions, queues first build</text>
+
+    <path d="M162,252 L162,276" class="line" marker-end="url(#arrow)"/>
+  <text x="172" y="268" class="lbl">both publish as pull requests</text>
+  <path d="M162,356 L162,372" class="line" marker-end="url(#arrow)"/>
+  <path d="M162,430 L162,452" class="line" marker-end="url(#arrow)"/>
+  <text x="172" y="445" class="lbl">merge</text>
+  <path d="M305,481 L350,481" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Service -->
+  <rect x="330" y="176" width="580" height="484" rx="12" class="svc"/>
+  
+
+  <rect x="350" y="214" width="270" height="104" rx="8" class="box"/>
+  <text x="364" y="236" class="h">API and query serving</text>
+  <text x="364" y="256" class="t">Request gate and per-answer memory budget</text>
+  <text x="364" y="273" class="t">Live: guarded SQL, filters as bound parameters</text>
+  <text x="364" y="290" class="t">Shared execution for identical statements</text>
+  <text x="364" y="307" class="t">Result cache keyed by data freshness</text>
+
+  <rect x="640" y="214" width="250" height="104" rx="8" class="engine"/>
+  <rect x="806" y="222" width="74" height="18" rx="9" fill="#059669"/>
+  <text x="815" y="235" class="tag">SHIPPED</text>
+  <text x="654" y="236" class="h">DuckDB engine</text>
+  <text x="654" y="256" class="t">Isolated child process</text>
+  <text x="654" y="273" class="t">256 MB memory cap, 2 threads</text>
+  <text x="654" y="290" class="t">30 s and 500,000-row limits</text>
+  <text x="654" y="307" class="t">Recycled above 512 MB resident</text>
+
+  <rect x="350" y="340" width="270" height="74" rx="8" class="box"/>
+  <text x="364" y="362" class="h">Scheduler and refresh lanes</text>
+  <text x="364" y="381" class="t">Scheduled slots, first build after a merge,</text>
+  <text x="364" y="397" class="t">day rollover, default-view warm-up</text>
+
+  <rect x="640" y="340" width="250" height="74" rx="8" class="box"/>
+  <text x="654" y="362" class="h">Metadata database</text>
+  <text x="654" y="381" class="t">Users, folders, permissions, versions,</text>
+  <text x="654" y="397" class="t">drafts, alerts, audit, AI usage</text>
+
+  <rect x="350" y="436" width="270" height="104" rx="8" class="box"/>
+  <text x="364" y="458" class="h">Dataset build</text>
+  <text x="364" y="478" class="t">Runs each dataset query once per refresh</text>
+  <text x="364" y="495" class="t">Typed Parquet, 50,000-row groups, zstd</text>
+  <text x="364" y="512" class="t">Resumes after restart; free-space check</text>
+  <text x="364" y="529" class="t">Failure publishes nothing</text>
+
+  <rect x="640" y="436" width="250" height="104" rx="8" class="boxA"/>
+  <text x="654" y="458" class="h">Versioned snapshot storage</text>
+  <text x="654" y="478" class="t">Current + previous version</text>
+  <text x="654" y="495" class="t">Atomic pointer switch per set</text>
+  <text x="654" y="512" class="t">Served only if the stored SQL hash</text>
+  <text x="654" y="529" class="t">matches the package query</text>
+
+  <text x="350" y="572" class="lblA">Fallback rule</text>
+  <text x="350" y="590" class="t">A dataset that is not built, expired or busy answers Live if its package declares</text>
+  <text x="350" y="607" class="t">fallback "live"; otherwise the chart shows a clear message, never a guessed number.</text>
+  <text x="350" y="624" class="t">A built dataset never sends a query back to the warehouse because of what was asked.</text>
+  <text x="350" y="650" class="group">BUMBI SERVICE (production today: one process with all roles)</text>
+
+  <!-- Service arrows -->
+  <path d="M485,154 L485,214" class="line" marker-end="url(#arrow)"/>
+  <text x="478" y="170" class="lbl" text-anchor="end">chart, filter and AI requests</text>
+  <path d="M620,246 L640,246" class="line" marker-end="url(#arrow)"/>
+  <path d="M640,290 L620,290" class="fallback" marker-end="url(#arrowAmber)"/>
+  <path d="M890,488 L902,488 L902,300 L892,300" class="line" marker-end="url(#arrow)"/>
+  <path d="M485,414 L485,436" class="line" marker-end="url(#arrow)"/>
+  <path d="M620,488 L640,488" class="line" marker-end="url(#arrow)"/>
+
+  <!-- External -->
+  <text x="940" y="200" class="group">EXTERNAL SERVICES</text>
+  <rect x="940" y="214" width="280" height="132" rx="8" class="ext"/>
+  <text x="954" y="236" class="h">Cloud data warehouse</text>
+  <text x="954" y="256" class="t">Read through a replica of production data,</text>
+  <text x="954" y="273" class="t">so BI load stays off production compute</text>
+  <text x="954" y="295" class="t">Governed identity: approved table set</text>
+  <text x="954" y="312" class="t">Explorer identity: full analytics scope</text>
+  <text x="954" y="333" class="t">Every statement tagged for attribution</text>
+
+  <rect x="940" y="372" width="280" height="74" rx="8" class="ext"/>
+  <text x="954" y="394" class="h">LLM provider (Claude)</text>
+  <text x="954" y="413" class="t">AI Builder, edit agent, Ask AI, insights;</text>
+  <text x="954" y="429" class="t">every call recorded with tokens and cost</text>
+
+  <rect x="940" y="466" width="280" height="58" rx="8" class="ext"/>
+  <text x="954" y="488" class="h">Chat notifications</text>
+  <text x="954" y="508" class="t">Alerts and subscriptions to Slack</text>
+
+  <path d="M600,214 L600,166 L925,166 L925,250 L940,250" class="line" marker-end="url(#arrow)"/>
+  <path d="M600,540 L600,553 L925,553 L925,330 L940,330" class="line" marker-end="url(#arrow)"/>
+  <text x="700" y="549" class="lbl">dataset builds</text>
+  <path d="M910,409 L940,409" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Legend for arrows to warehouse -->
+  <text x="940" y="556" class="lbl">Top route: Live queries, per request</text>
+  <text x="940" y="572" class="lbl">Bottom route: one query per dataset per refresh</text>
+  <text x="940" y="596" class="lblA">Dashed amber arrow (engine to API):</text>
+  <text x="940" y="612" class="lbl">declared Live fallback when a dataset</text>
+  <text x="940" y="628" class="lbl">is unavailable</text>
+
+  <!-- Planned -->
+  <rect x="20" y="670" width="1200" height="128" rx="12" class="planned"/>
+  <rect x="36" y="684" width="78" height="18" rx="9" fill="#b45309"/>
+  <text x="46" y="697" class="tag">PLANNED</text>
+  <text x="126" y="698" class="h">Separate worker deployment (code supports the roles; production runs one process today)</text>
+  <rect x="40" y="716" width="370" height="66" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <text x="54" y="738" class="h">API pod</text>
+  <text x="54" y="758" class="t">Sign-in, pages, Live serving, PR review duties;</text>
+  <text x="54" y="774" class="t">horizontally scaled</text>
+  <rect x="435" y="716" width="370" height="66" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <text x="449" y="738" class="h">Refresh worker pod</text>
+  <text x="449" y="758" class="t">Dataset builds and refreshes from a database</text>
+  <text x="449" y="774" class="t">job queue with retries and expiry</text>
+  <rect x="830" y="716" width="370" height="66" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <text x="844" y="738" class="h">Query worker pod</text>
+  <text x="844" y="758" class="t">DuckDB answers isolated from the API,</text>
+  <text x="844" y="774" class="t">scaled with interactive load</text>
+</svg>
