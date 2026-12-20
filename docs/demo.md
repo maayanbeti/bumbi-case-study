@@ -2,7 +2,7 @@
 
 ## Watch the 3-minute product demo
 
-**[Watch the 3-minute product demo](bumbi-product-demo.mp4)** (MP4, about 24 MB, 1920 x 1080; GitHub plays it in the browser)
+**[Download the 3-minute product demo](bumbi-product-demo.mp4)** (MP4, about 24 MB, 1920 x 1080). GitHub downloads the file instead of playing it; an in-browser player link is coming.
 
 A product walkthrough that shows how users build dashboards with AI and interact with live dashboards. It is narrated, with a small mascot on screen, and recorded on the live product.
 
